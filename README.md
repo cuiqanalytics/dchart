@@ -87,6 +87,9 @@ The install includes made-up data for every chart type in `~/.local/lib/dchart/e
 - **Fourteen chart types:** bar, grouped, line, trend + CI, area, scatter, heatmap, pie,
   histogram, box, waterfall, combo, deviation and bullet. They're filled in from your
   columns' names and types.
+- **Several series:** from a series column, or one per numeric column
+  (`SELECT month, revenue, cost`). **+ Series** adds another column to bars, lines, areas,
+  scatters, trend + CI and combo charts.
 - **A publication theme by default:**
   - a left-aligned title and subtitle, quiet gridlines and humanized axis titles;
   - value labels that stay legible: inside a bar in white or dark ink by contrast, outside

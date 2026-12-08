@@ -18,6 +18,16 @@ SELECT region, channel, round(sum(amount)) AS revenue FROM 'orders.csv' GROUP BY
 -- Grouped: the same, side by side
 SELECT region, channel, round(sum(amount)) AS revenue FROM 'orders.csv' GROUP BY ALL ORDER BY region;
 
+-- Several measures: plan and actual are two numeric columns, so each becomes its own series
+-- (picked automatically). Pick Grouped to set them side by side; + Series under y adds more.
+SELECT region, plan, actual FROM 'plan_vs_actual.csv';
+
+-- Several measures on a line: one series per column, no series column needed
+SELECT date_trunc('month', order_date) AS month,
+       round(sum(amount) FILTER (WHERE channel = 'Online')) AS online,
+       round(sum(amount) FILTER (WHERE channel <> 'Online')) AS other_channels
+FROM 'orders.csv' GROUP BY ALL ORDER BY month;
+
 -- Line: monthly revenue per channel
 SELECT date_trunc('month', order_date) AS month, channel, round(sum(amount)) AS revenue
 FROM 'orders.csv' GROUP BY ALL ORDER BY month;

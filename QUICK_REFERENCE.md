@@ -48,8 +48,8 @@ automatically, the same as in asql:
 
 | Chart type | Columns |
 |---|---|
-| Bar, Grouped | a category, a number, optionally a second category as the colour |
-| Line, Area | a date, a number, optionally a series |
+| Bar, Grouped | a category, a number, optionally a second category as the colour, or several numbers |
+| Line, Area | a date, a number, optionally a series, or several numbers |
 | Trend + CI | `date`, `value`, `series`, and `ci_low` / `ci_high` (or `lower` / `upper`). Or computed from raw rows: 95% CI, ± std. error, ± std. dev., IQR |
 | Scatter | two numbers, optionally a size and a colour |
 | Heatmap | two categories and a number |
@@ -57,9 +57,14 @@ automatically, the same as in asql:
 | Histogram | one number |
 | Box | a category and a number |
 | Waterfall | `label`, `value`, optionally `is_total`. Otherwise the first and last rows are the totals |
-| Combo | `bar` and `line` (bars on the left axis, the line on the right) |
+| Combo | `bar` and `line` (bars on the left axis, the line on the right); + Series adds more of either |
 | Deviation | `dimension`, `value` (above zero in green, below in red) |
 | Bullet | `dimension`, `value`, `target`, plus Bands such as `150, 225, 300` |
+
+**Several measures:** with no series column, a category or date plus 2–6 numeric columns of a
+similar size become one series each. **+ Series** under y (x on horizontal bars) adds another
+column on Bar, Grouped, Line, Area, Scatter, Trend + CI and Combo. The asql block wraps such a
+query in `UNPIVOT … INTO NAME series VALUE value`.
 
 ## Exports
 | Where | What |

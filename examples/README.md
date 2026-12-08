@@ -30,7 +30,7 @@ dchart --folder examples/data --db examples/demo.duckdb
 | `orders.csv` | 2,000 | order_id, order_date (2024–2025), region, channel, product, deal_size, amount, customer_id | bar, stacked, grouped, line, trend + CI, scatter, pie, histogram, box, parameters |
 | `sales/2023.csv`, `2024.csv`, `2025.csv` | 48 each | month, region, units, revenue; 2025 adds discount | area, the `sales/*.csv` glob |
 | `monthly.parquet` | 24 | month, revenue, margin | combo |
-| `plan_vs_actual.csv` | 8 | region, plan, actual | deviation, negative bar labels |
+| `plan_vs_actual.csv` | 8 | region, plan, actual | deviation, negative bar labels, several measures |
 | `kpis.csv` | 5 | metric, actual, goal | bullet |
 | `estimates.csv` | 4 | dimension, value, lower, upper | error bars |
 | `pnl_bridge.csv` | 6 | step, label, value, is_total | waterfall |
